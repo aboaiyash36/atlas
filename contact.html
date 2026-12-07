@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · ATLAS</title>
+  <meta name="description" content="ATLAS — a two-floor stone villa in Dabouq, Amman. 3 bedrooms, 4 bathrooms, 380 m² built on 550 m² of land.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=IBM+Plex+Mono:wght@400&family=Inter+Tight:wght@200;300;400;500&family=Noto+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main>
+  <div class="stage">
+    <header class="nav">
+      <div class="nav-start">
+        <a class="back-btn glass" href="index.html" data-collapse data-i18n-label="backLabel" aria-label="Back to the main page">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="back">Back</span>
+        </a>
+        <a class="logo" href="index.html" aria-label="ATLAS, home">ATLAS</a>
+      </div>
+
+
+      <div class="nav-end">
+        <button class="lang-btn glass" type="button" data-lang-toggle aria-label="Switch language">عربي</button>
+        <a class="btn-primary" href="#visit">
+          <span data-i18n="book">Book a viewing</span>
+          <span class="btn-dot" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </header>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <img class="contact-bg" src="assets/img/garden.jpg" alt="" fetchpriority="high">
+        <div class="contact-panel glass glass--dark">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="contactEyebrow">Contact</span></p>
+          <h1 id="contact-title" class="contact-title" data-i18n="contactTitle">How can we help?</h1>
+          <p class="contact-lead" data-i18n="contactLead">Choose what you are looking for.</p>
+
+          <fieldset class="choice" data-choice>
+            <legend class="sr-only" data-i18n="contactLead">Choose what you are looking for.</legend>
+            <label class="choice-opt glass">
+              <input type="radio" name="interest" value="buy">
+              <span data-i18n="optBuy">Buy</span>
+            </label>
+            <label class="choice-opt glass">
+              <input type="radio" name="interest" value="rent">
+              <span data-i18n="optRent">Rent</span>
+            </label>
+            <a class="choice-opt choice-sell glass" data-contact="whatsapp">
+              <span data-i18n="optSell">Sell with us</span>
+              <span class="arrow-up" aria-hidden="true">↗</span>
+            </a>
+          </fieldset>
+
+          <div class="price-box" aria-live="polite">
+            <p class="price-hint" data-price="none" data-i18n="priceHint">Select Buy or Rent to see the price.</p>
+            <div data-price="buy" hidden>
+              <p class="price-label" data-i18n="priceBuyLabel">Sale price</p>
+              <p class="price-value" data-i18n="priceBuy">354,000 JOD</p>
+            </div>
+            <div data-price="rent" hidden>
+              <p class="price-label" data-i18n="priceRentLabel">Annual rent</p>
+              <p class="price-value" data-i18n="priceRent">31,000 JOD / year</p>
+            </div>
+          </div>
+        </div>
+      </section>
+  </div>
+  </main>
+
+  <footer class="site-foot" id="visit">
+    <div class="foot-frame">
+      <div class="foot-card glass glass--dark">
+        <div class="foot-intro">
+          <h2 class="foot-title" data-i18n="footTitle">Book a viewing</h2>
+          <p class="foot-lead" data-i18n="footLead">Write to us or message us on WhatsApp, and we will arrange a time.</p>
+        </div>
+        <div class="foot-links">
+          <a class="contact-link glass" data-contact="email">
+            <span class="contact-label" data-i18n="footEmail">Email</span>
+            <span class="contact-value" data-contact-value></span>
+          </a>
+          <a class="contact-link glass" data-contact="whatsapp">
+            <span class="contact-label" data-i18n="footWhatsapp">WhatsApp</span>
+            <span class="contact-value" data-contact-value></span>
+          </a>
+        </div>
+        <div class="foot-base">
+          <span class="foot-logo">ATLAS</span>
+          <span data-i18n="rights">© 2026 ATLAS · Dabouq, Amman</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

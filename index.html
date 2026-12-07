@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS · Dabouq, Amman</title>
+  <meta name="description" content="ATLAS — a two-floor stone villa in Dabouq, Amman. 3 bedrooms, 4 bathrooms, 380 m² built on 550 m² of land.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=IBM+Plex+Mono:wght@400&family=Inter+Tight:wght@200;300;400;500&family=Noto+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/img/facade.jpg" as="image" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" href="assets/img/facade-portrait.jpg" as="image" media="(max-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- returning from the contact page: cover the page before first paint so the shrink-back starts from a full frame -->
+  <script>if (sessionStorage.getItem("atlas-collapse")) document.documentElement.classList.add("collapsing");</script>
+</head>
+<body>
+  <main id="top">
+  <div class="stage" data-hero-stage>
+    <header class="nav">
+      <a class="logo" href="#top" aria-label="ATLAS, home">ATLAS</a>
+
+      <nav class="nav-pill glass" aria-label="Main">
+        <a href="contact.html" data-expand data-i18n="navContact">For any other inquiries, contact us</a>
+      </nav>
+
+      <div class="nav-end">
+        <button class="lang-btn glass" type="button" data-lang-toggle aria-label="Switch language">عربي</button>
+        <a class="btn-primary" href="#visit">
+          <span data-i18n="book">Book a viewing</span>
+          <span class="btn-dot" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="sr-only">ATLAS — Dabouq, Amman</h1>
+
+        <!-- The house is drawn twice: once behind the word, once masked to its silhouette in front of it. -->
+        <svg class="hero-art" data-hero-art viewBox="0 -380 2048 1280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <!-- House silhouette traced from the photo's roofline (image pixels), nudged 1px up into the sky
+                 and softened so the letters slip behind the stone with no hard seam. -->
+            <filter id="edge-soft"><feGaussianBlur stdDeviation="1.1"/></filter>
+            <mask id="house-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="1536">
+              <polygon filter="url(#edge-soft)" fill="#fff" points="223,1536 223,447 248,447 248,394 349,396 349,162 422,162 422,117 449,117 450,126 453,142 459,154 480,158 560,166 720,167 800,173 801,142 1202,146 1204,149 1204,179 1373,180 1373,160 1381,159 1385,157 1393,156 1398,159 1399,178 1622,185 1623,410 1718,409 1718,461 1744,462 1745,1536"/>
+            </mask>
+            <!-- horizontal blur removes JPEG streaks; alpha is then forced back to opaque so the side edges don't fade -->
+            <filter id="sky-smooth" x="-10%" y="0" width="120%" height="100%">
+              <feGaussianBlur stdDeviation="70 0"/>
+              <feComponentTransfer><feFuncA type="linear" slope="50"/></feComponentTransfer>
+            </filter>
+            <linearGradient id="seam-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff"/>
+              <stop offset="1" stop-color="#000"/>
+            </linearGradient>
+            <mask id="seam-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="100">
+              <rect width="2048" height="100" fill="url(#seam-grad)"/>
+            </mask>
+          </defs>
+          <!-- Sky and ground extensions: the photo's edge rows stretched outward, used when portrait screens frame past the photo. -->
+          <g filter="url(#sky-smooth)">
+            <svg x="0" y="-2600" width="2048" height="2606" viewBox="0 2 2048 4" preserveAspectRatio="none">
+              <image href="assets/img/facade.jpg" width="2048" height="1536"/>
+            </svg>
+            <svg x="0" y="1530" width="2048" height="1600" viewBox="0 1530 2048 4" preserveAspectRatio="none">
+              <image href="assets/img/facade.jpg" width="2048" height="1536"/>
+            </svg>
+          </g>
+          <image href="assets/img/facade.jpg" width="2048" height="1536"/>
+          <!-- feather the seam between stretched sky and real sky -->
+          <g filter="url(#sky-smooth)" mask="url(#seam-fade)">
+            <svg x="0" y="0" width="2048" height="100" viewBox="0 2 2048 4" preserveAspectRatio="none">
+              <image href="assets/img/facade.jpg" width="2048" height="1536"/>
+            </svg>
+          </g>
+          <!-- baseline sits on the roofline and is tilted 0.9° to follow the photo's perspective, so every letter tucks behind the stone by the same amount -->
+          <text class="hero-word" x="1024" y="200" transform="rotate(0.9 1024 200)" text-anchor="middle" textLength="1540" lengthAdjust="spacingAndGlyphs">ATLAS</text>
+          <image href="assets/img/facade.jpg" width="2048" height="1536" mask="url(#house-shape)"/>
+        </svg>
+
+        <!-- Portrait screens: the upright photo fills the frame; same word-behind-the-house trick, roofline traced from this photo. -->
+        <svg class="hero-art hero-art--portrait" viewBox="0 0 756 1344" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <filter id="edge-soft-p"><feGaussianBlur stdDeviation=".5"/></filter>
+            <mask id="house-shape-p" maskUnits="userSpaceOnUse" x="0" y="0" width="756" height="1344">
+              <polygon filter="url(#edge-soft-p)" fill="#fff" points="0,1344 0,599 155,599 155,508 181,508 181,485 187,485 187,508 318,508 318,495 438,495 438,508 597,508 597,599 756,599 756,1344"/>
+            </mask>
+          </defs>
+          <image href="assets/img/facade-portrait.jpg" width="756" height="1344"/>
+          <text class="hero-word" x="376" y="520" text-anchor="middle" textLength="430" lengthAdjust="spacingAndGlyphs" style="font-size: 140px">ATLAS</text>
+          <image href="assets/img/facade-portrait.jpg" width="756" height="1344" mask="url(#house-shape-p)"/>
+        </svg>
+
+
+        <article class="hero-card glass glass--dark">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="nowShowing">Now showing</span></p>
+          <h2 class="card-title">ATLAS</h2>
+          <p class="card-loc" data-i18n="location">Dabouq, Amman</p>
+          <ul class="tags">
+            <li data-i18n="beds">3 bed</li>
+            <li data-i18n="baths">4 bath</li>
+            <li data-i18n="built">380 m² built</li>
+            <li data-i18n="land">550 m² land</li>
+            <li data-i18n="floors">2 floors</li>
+          </ul>
+          <div class="card-foot">
+            <p class="price" data-i18n="price">354,000 JOD</p>
+            <a class="link-arrow" href="#tour"><span data-i18n="takeTour">Take the tour</span> <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <div class="hero-note">
+          <p data-i18n="tagline">A stone villa on the hills of Dabouq: three bedrooms across two floors, with a garden and pool that open onto the countryside.</p>
+          <a class="link-underline" href="#tour"><span data-i18n="explore">Explore the residence</span> <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+  </div>
+
+  <!-- Scroll tour: the section is tall, its frame sticks, and scroll position drives a camera push from room to room. -->
+  <section class="tour" id="tour" aria-label="Tour of the residence" data-tour>
+    <div class="tour-sticky">
+      <div class="tour-frame">
+        <figure class="scene" data-scene style="--focus: 63% 50%">
+          <img src="assets/img/entrance-hall.jpg" decoding="async" alt="Entrance hall with the open front door and the spiral staircase" data-i18n-alt="s1Alt">
+          <figcaption class="scene-text">
+            <p class="scene-index">01 / <span data-i18n="s1Key">Entrance</span></p>
+            <h2 class="scene-title" data-i18n="s1Title">The Grand Entrance</h2>
+            <p class="scene-sub" data-i18n="s1Sub">A tall timber door opens onto a bright, open hall.</p>
+          </figcaption>
+        </figure>
+        <figure class="scene" data-scene style="--focus: 56% 52%">
+          <img src="assets/img/entrance-door.jpg" decoding="async" alt="Hall with arched steel-framed glazing and a glass door to the terrace" data-i18n-alt="s2Alt" loading="lazy">
+          <figcaption class="scene-text">
+            <p class="scene-index">02 / <span data-i18n="s2Key">Hall</span></p>
+            <h2 class="scene-title" data-i18n="s2Title">The Hall</h2>
+            <p class="scene-sub" data-i18n="s2Sub">Arched, steel-framed glazing opens the hall to the terrace.</p>
+          </figcaption>
+        </figure>
+        <figure class="scene" data-scene style="--focus: 52% 42%">
+          <img src="assets/img/staircase.jpg" decoding="async" alt="White spiral staircase rising beneath a curved wall of windows" data-i18n-alt="s3Alt" loading="lazy">
+          <figcaption class="scene-text">
+            <p class="scene-index">03 / <span data-i18n="s3Key">Staircase</span></p>
+            <h2 class="scene-title" data-i18n="s3Title">The Spiral Staircase</h2>
+            <p class="scene-sub" data-i18n="s3Sub">A sculpted stair curves up beneath a wall of glass.</p>
+          </figcaption>
+        </figure>
+        <figure class="scene" data-scene style="--focus: 78% 58%">
+          <img src="assets/img/upper-lounge.jpg" decoding="async" alt="Upper-floor sitting room with a wide window over the hills and the bedroom corridor" data-i18n-alt="s4Alt" loading="lazy">
+          <figcaption class="scene-text">
+            <p class="scene-index">04 / <span data-i18n="s4Key">Upper floor</span></p>
+            <h2 class="scene-title" data-i18n="s4Title">The Upper Lounge</h2>
+            <p class="scene-sub" data-i18n="s4Sub">A quiet sitting room by the bedroom corridor, framing the hills.</p>
+          </figcaption>
+        </figure>
+        <figure class="scene" data-scene style="--focus: 60% 55%">
+          <img src="assets/img/garden.jpg" decoding="async" alt="Garden with lawn, planting and an outdoor dining table facing the valley" data-i18n-alt="s5Alt" loading="lazy">
+          <figcaption class="scene-text">
+            <p class="scene-index">05 / <span data-i18n="s5Key">Garden</span></p>
+            <h2 class="scene-title" data-i18n="s5Title">The Garden</h2>
+            <p class="scene-sub" data-i18n="s5Sub">Lawn, planting and an outdoor table facing the valley.</p>
+          </figcaption>
+        </figure>
+        <figure class="scene scene--final" data-scene>
+          <img src="assets/img/pool.jpg" decoding="async" alt="Pool with a stone fountain, surrounded by cypress trees and open sky" data-i18n-alt="s6Alt" loading="lazy">
+          <figcaption class="scene-text">
+            <p class="scene-index">06 / <span data-i18n="s6Key">Pool</span></p>
+            <h2 class="scene-title" data-i18n="s6Title">Water &amp; Open Sky</h2>
+            <p class="scene-sub" data-i18n="facts">3 bed · 4 bath · 380 m² built · 550 m² land · 354,000 JOD</p>
+            <a class="btn-primary" href="#visit">
+              <span data-i18n="bookPrivate">Book a private viewing</span>
+              <span class="btn-dot" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+            </a>
+          </figcaption>
+        </figure>
+
+        <div class="tour-progress" aria-hidden="true"><span data-tour-bar></span></div>
+        <p class="tour-count glass" aria-hidden="true"><span data-tour-num>01</span> / 06</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-foot" id="visit">
+    <div class="foot-frame">
+      <div class="foot-card glass glass--dark">
+        <div class="foot-intro">
+          <h2 class="foot-title" data-i18n="footTitle">Book a viewing</h2>
+          <p class="foot-lead" data-i18n="footLead">Write to us or message us on WhatsApp, and we will arrange a time.</p>
+        </div>
+        <div class="foot-links">
+          <a class="contact-link glass" data-contact="email">
+            <span class="contact-label" data-i18n="footEmail">Email</span>
+            <span class="contact-value" data-contact-value></span>
+          </a>
+          <a class="contact-link glass" data-contact="whatsapp">
+            <span class="contact-label" data-i18n="footWhatsapp">WhatsApp</span>
+            <span class="contact-value" data-contact-value></span>
+          </a>
+        </div>
+        <div class="foot-base">
+          <span class="foot-logo">ATLAS</span>
+          <span data-i18n="rights">© 2026 ATLAS · Dabouq, Amman</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
